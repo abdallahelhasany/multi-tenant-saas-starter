@@ -4,9 +4,9 @@ module.exports = {
   theme: {
     colors: {
       transparent: 'transparent', current: 'currentColor',
-      brand: '#3368A0', 'brand-ink': '#22456B', sky: '#66A3BF', mist: '#C8DFDB',
-      cream: '#F2EFE7', surface: '#FFFFFF', text: '#1C2B38', muted: '#5C6B78',
-      line: '#E3DDD0', danger: '#A8453C', warn: '#B07A2A', ok: '#4E7F63',
+      brand: '#2B2F63', 'brand-ink': '#1B1E45', sky: '#5A62A0', mist: '#E7E8F2',
+      cream: '#F5F5F8', surface: '#FFFFFF', text: '#22232E', muted: '#6E7080',
+      line: '#E3E3EA', danger: '#A8453C', warn: '#B07A2A', ok: '#4E7F63',
     },
     extend: { fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] } },
   },
