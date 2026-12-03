@@ -53,11 +53,11 @@
         </div>
     </div>
     @if ($current)
-        <nav class="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 sm:px-6">
+        <nav class="mx-auto flex max-w-6xl gap-0 overflow-x-auto px-2 sm:gap-1 sm:px-6">
             @foreach ($nav as [$route, $label, $permission])
                 @continue($permission && ! in_array($permission, $permissions, true))
                 @php $active = request()->routeIs(explode('.', $route)[0].'*') || ($route === 'dashboard' && request()->routeIs('dashboard')); @endphp
-                <a href="{{ route($route) }}" class="-mb-px whitespace-nowrap border-b-2 px-3 py-3 text-sm font-medium {{ $active ? 'border-brand text-text' : 'border-transparent text-muted hover:text-brand' }}">{{ $label }}</a>
+                <a href="{{ route($route) }}" class="-mb-px whitespace-nowrap border-b-2 px-2 py-3 sm:px-3 text-sm font-medium {{ $active ? 'border-brand text-text' : 'border-transparent text-muted hover:text-brand' }}">{{ $label }}</a>
             @endforeach
         </nav>
     @endif
