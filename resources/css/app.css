@@ -22,3 +22,6 @@
  table.stackable td[colspan]::before{display:none}
  table.stackable td[colspan]{justify-content:center}
 }
+
+nav{scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
