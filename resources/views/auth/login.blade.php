@@ -16,5 +16,12 @@
     </div>
     <button class="btn-primary w-full">Sign in</button>
 </form>
+<div class="mt-6 border-t border-line pt-4 text-xs text-muted">
+    <p class="font-medium">Demo accounts <span class="font-normal">(password: <code>password</code>)</span></p>
+    <ul class="mt-1 space-y-0.5">
+        <li><code>layla@harbor.test</code> &middot; owner of Acme Studio</li>
+        <li><code>nour@harbor.test</code> &middot; viewer, read only</li>
+    </ul>
+</div>
 <p class="mt-6 text-center text-sm text-muted">New here? <a class="font-medium text-text underline underline-offset-2 text-brand" href="{{ route('register') }}">Create an account</a></p>
 @endsection
