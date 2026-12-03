@@ -1,0 +1,11 @@
+@extends('layouts.base')
+@section('title', 'Not allowed')
+@section('body')
+<div class="flex min-h-full flex-col items-center justify-center px-6 py-12 text-center">
+    <p class="text-sm font-medium tabular-nums text-brand">403</p>
+    <h1 class="mt-2 text-2xl font-semibold tracking-[-0.01em] text-brand-ink">Not allowed</h1>
+    <p class="mt-2 text-sm text-muted">Your role does not allow this action.</p>
+    <a href="{{ url('/') }}" class="btn-primary mt-8">Back to Harbor</a>
+    <p class="mt-10 text-xs text-muted">Abdallah Elhasany | عبدالله الحسني</p>
+</div>
+@endsection
