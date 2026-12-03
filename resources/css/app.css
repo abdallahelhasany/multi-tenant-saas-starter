@@ -11,3 +11,14 @@
     .label { @apply mb-1.5 block text-sm font-medium text-text; }
     .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium; }
 }
+
+@media (max-width:640px){
+ html{scrollbar-width:none}
+ table.stackable,table.stackable tbody,table.stackable tr,table.stackable td{display:block;width:100%;min-width:0!important}
+ table.stackable thead{display:none}
+ table.stackable tr{padding:8px 0;border-bottom:1px solid #E3DDD0}
+ table.stackable td{display:flex;justify-content:space-between;gap:12px;text-align:right;border:0;padding:5px 14px;word-break:break-word}
+ table.stackable td::before{content:attr(data-label);color:#5C6B78;font-size:12px;text-align:left;flex:none;max-width:45%}
+ table.stackable td[colspan]::before{display:none}
+ table.stackable td[colspan]{justify-content:center}
+}
