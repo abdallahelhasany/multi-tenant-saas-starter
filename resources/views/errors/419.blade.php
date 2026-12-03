@@ -1,7 +1,7 @@
 @extends('layouts.base')
 @section('title', 'Page expired')
 @section('body')
-<div class="flex min-h-full flex-col items-center justify-center px-6 py-12 text-center">
+<div class="flex min-h-full flex-col items-center justify-center px-4 sm:px-6 py-12 text-center">
     <p class="text-sm font-medium tabular-nums text-brand">419</p>
     <h1 class="mt-2 text-2xl font-semibold tracking-[-0.01em] text-brand-ink">Page expired</h1>
     <p class="mt-2 text-sm text-muted">Please go back, refresh and try again.</p>

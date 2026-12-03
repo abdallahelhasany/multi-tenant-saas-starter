@@ -26,35 +26,35 @@
 
 <div class="mt-8 grid gap-6 lg:grid-cols-5">
     <section class="card lg:col-span-3">
-        <div class="flex items-center justify-between border-b border-line px-6 py-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 sm:px-6 py-4">
             <h2 class="font-medium text-text">Recent projects</h2>
             <a href="{{ route('projects.index') }}" class="text-sm text-muted hover:text-brand">View all</a>
         </div>
         <ul class="divide-y divide-line">
             @forelse ($recentProjects as $project)
-                <li class="flex items-center justify-between px-6 py-4">
+                <li class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-4">
                     <a href="{{ route('projects.show', $project) }}" class="font-medium text-text hover:underline">{{ $project->name }}</a>
                     <span class="text-sm text-muted">{{ $project->updated_at->diffForHumans() }}</span>
                 </li>
             @empty
-                <li class="px-6 py-10 text-center text-sm text-muted">No projects yet.</li>
+                <li class="px-4 sm:px-6 py-10 text-center text-sm text-muted">No projects yet.</li>
             @endforelse
         </ul>
     </section>
 
     <section class="card lg:col-span-2">
-        <div class="flex items-center justify-between border-b border-line px-6 py-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 sm:px-6 py-4">
             <h2 class="font-medium text-text">Membership activity</h2>
             @can('viewAudit', $tenant)<a href="{{ route('audit.index') }}" class="text-sm text-muted hover:text-brand">View all</a>@endcan
         </div>
         <ul class="divide-y divide-line">
             @forelse ($recentActivity as $entry)
-                <li class="px-6 py-4 text-sm text-text">
+                <li class="px-4 sm:px-6 py-4 text-sm text-text">
                     <span class="font-medium text-text">{{ $entry->actor?->name ?? 'System' }}</span> {{ $entry->describe() }}
                     <span class="block text-xs text-muted">{{ $entry->created_at->diffForHumans() }}</span>
                 </li>
             @empty
-                <li class="px-6 py-10 text-center text-sm text-muted">{{ $membership->role === 'owner' || $membership->role === 'admin' ? 'Nothing yet.' : 'Visible to owners and admins.' }}</li>
+                <li class="px-4 sm:px-6 py-10 text-center text-sm text-muted">{{ $membership->role === 'owner' || $membership->role === 'admin' ? 'Nothing yet.' : 'Visible to owners and admins.' }}</li>
             @endforelse
         </ul>
     </section>

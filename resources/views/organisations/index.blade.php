@@ -12,7 +12,7 @@
 @if ($invitations->isNotEmpty())
     <div class="mt-8 space-y-3">
         @foreach ($invitations as $invitation)
-            <div class="flex items-center justify-between rounded-xl border border-sky/40 bg-mist/50 px-5 py-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-sky/40 bg-mist/50 px-5 py-4">
                 <p class="text-sm text-brand-ink">You were invited to <strong>{{ $invitation->tenant->name }}</strong> as {{ $invitation->roleLabel() }}. Open the link in your email to accept.</p>
             </div>
         @endforeach
@@ -23,7 +23,7 @@
     @forelse ($memberships as $m)
         <form method="POST" action="{{ route('organisations.switch', $m->tenant->slug) }}">
             @csrf
-            <button class="flex w-full items-center justify-between px-6 py-5 text-left hover:bg-mist/35">
+            <button class="flex w-full items-center justify-between px-4 sm:px-6 py-5 text-left hover:bg-mist/35">
                 <span>
                     <span class="block font-medium text-text">{{ $m->tenant->name }}</span>
                     <span class="text-sm text-muted">{{ $m->tenant->planLabel() }} plan</span>
@@ -32,7 +32,7 @@
             </button>
         </form>
     @empty
-        <p class="px-6 py-10 text-center text-sm text-muted">You do not belong to an organisation yet. Create one, or open an invitation link from your email.</p>
+        <p class="px-4 sm:px-6 py-10 text-center text-sm text-muted">You do not belong to an organisation yet. Create one, or open an invitation link from your email.</p>
     @endforelse
 </div>
 @endsection

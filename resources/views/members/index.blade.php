@@ -26,7 +26,7 @@
     <section class="card lg:col-span-2">
         <ul class="divide-y divide-line">
             @foreach ($members as $member)
-                <li class="flex items-center justify-between gap-4 px-6 py-4">
+                <li class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-4">
                     <div class="flex items-center gap-3">
                         <span class="flex h-9 w-9 items-center justify-center rounded-full bg-mist/50 text-sm font-medium text-text">{{ strtoupper(substr($member->user->name, 0, 1)) }}</span>
                         <div>
@@ -67,7 +67,7 @@
 
     <div class="space-y-6">
         @can('create', App\Models\Invitation::class)
-            <form method="POST" action="{{ route('invitations.store') }}" class="card space-y-4 p-6">
+            <form method="POST" action="{{ route('invitations.store') }}" class="card space-y-4 p-4 sm:p-6">
                 @csrf
                 <h2 class="font-medium text-text">Invite someone</h2>
                 <div><label class="label" for="email">Email</label><input class="input" id="email" name="email" type="email" required placeholder="name@company.com"></div>
@@ -82,10 +82,10 @@
         @endcan
 
         <section class="card">
-            <h2 class="border-b border-line px-6 py-4 font-medium text-text">Invitations</h2>
+            <h2 class="border-b border-line px-4 sm:px-6 py-4 font-medium text-text">Invitations</h2>
             <ul class="divide-y divide-line">
                 @forelse ($invitations as $invitation)
-                    <li class="flex items-center justify-between gap-3 px-6 py-3.5">
+                    <li class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3.5">
                         <div class="min-w-0">
                             <p class="truncate text-sm font-medium text-text">{{ $invitation->email }}</p>
                             <p class="text-xs text-muted">{{ $invitation->roleLabel() }} · {{ $invitation->statusLabel() }}</p>
@@ -97,7 +97,7 @@
                         @endif
                     </li>
                 @empty
-                    <li class="px-6 py-8 text-center text-sm text-muted">No invitations sent.</li>
+                    <li class="px-4 sm:px-6 py-8 text-center text-sm text-muted">No invitations sent.</li>
                 @endforelse
             </ul>
         </section>

@@ -6,7 +6,7 @@
 <p class="mt-1 text-sm text-muted">Created by {{ $project->creator?->name ?? 'a former member' }} · {{ $project->created_at->format('M j, Y') }}</p>
 
 @can('update', $project)
-    <form method="POST" action="{{ route('projects.update', $project) }}" class="card mt-8 max-w-2xl space-y-4 p-6">
+    <form method="POST" action="{{ route('projects.update', $project) }}" class="card mt-8 max-w-2xl space-y-4 p-4 sm:p-6">
         @csrf @method('PUT')
         <div><label class="label" for="name">Name</label><input class="input" id="name" name="name" value="{{ old('name', $project->name) }}" required></div>
         <div><label class="label" for="description">Description</label><textarea class="input" id="description" name="description" rows="4">{{ old('description', $project->description) }}</textarea></div>
@@ -21,7 +21,7 @@
         <button class="btn-primary">Save changes</button>
     </form>
 @else
-    <div class="card mt-8 max-w-2xl p-6">
+    <div class="card mt-8 max-w-2xl p-4 sm:p-6">
         <p class="text-sm text-text">{{ $project->description ?: 'No description.' }}</p>
         <p class="mt-4 text-sm text-muted">Status: {{ ucfirst(str_replace('_', ' ', $project->status)) }}. Your role can view this project but not edit it.</p>
     </div>
